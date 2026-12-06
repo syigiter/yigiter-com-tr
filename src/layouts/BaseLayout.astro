@@ -184,6 +184,15 @@ if (structuredData) {
     </main>
     <Footer />
     <Analytics />
+    {(Astro.url.pathname === '/404' || Astro.url.pathname === '/404/') && (
+      <script is:inline>
+        // Static 404 HTML is served at the original missing URL. Set the path
+        // before the deferred Analytics module initializes its custom element.
+        // Use pathname only: query strings may contain personal information.
+        const analytics = document.querySelector('vercel-analytics');
+        if (analytics) analytics.setAttribute('data-pathname', window.location.pathname);
+      </script>
+    )}
     <SpeedInsights />
     <AnalyticsEvents />
   </body>
