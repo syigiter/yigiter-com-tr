@@ -8,6 +8,7 @@ declare global {
 
 type ConversionProperties = {
   page?: string;
+  sourcePage?: string;
   destination?: string;
   product?: string;
   catalog?: string;
@@ -37,6 +38,8 @@ export function trackConversion(name: string, properties: ConversionProperties =
     window.clarity?.('set', 'conversion_event', clarityName);
 
     const clarityTags = {
+      conversion_page: properties.page,
+      quote_source: properties.sourcePage,
       conversion_product: properties.product ?? properties.productGroup,
       conversion_catalog: properties.catalog,
       conversion_placement: properties.placement,

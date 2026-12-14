@@ -58,6 +58,151 @@
   ],
   "redirects": [
     {
+      "source": "/urunler/kapi-yuzeyi-dorpan",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/urunler/kapi-yuzeyi-dorpan/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bayilik/kayalar-kimya",
+      "destination": "/urunler/genc-boya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bayilik/kayalar-kimya/",
+      "destination": "/urunler/genc-boya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-hazir-kapi-paneli",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-hazir-kapi-paneli/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/assos-doorpan-kapi-panel",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/assos-doorpan-kapi-panel/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/efes-doorpan-kapi-paneli",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/efes-doorpan-kapi-paneli/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/patara-doorpan-kapi-panel",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/patara-doorpan-kapi-panel/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/side-doorpan-kapi-paneli",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/side-doorpan-kapi-paneli/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/sumela-doorpan-kapi-panel",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doorpan-kapi-paneli/sumela-doorpan-kapi-panel/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hareketli-pervaz-70-x-218",
+      "destination": "/urunler/kapi-pervazi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hareketli-pervaz-70-x-218/",
+      "destination": "/urunler/kapi-pervazi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hareketli-pervaz-80-x-218",
+      "destination": "/urunler/kapi-pervazi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hareketli-pervaz-80-x-218/",
+      "destination": "/urunler/kapi-pervazi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kapi-dolgu-petegi",
+      "destination": "/urunler/kapi-imalat-malzemeleri/kagit-dolgu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kapi-dolgu-petegi/",
+      "destination": "/urunler/kapi-imalat-malzemeleri/kagit-dolgu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/olympos-doorpan-kapi-panel",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/olympos-doorpan-kapi-panel/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pdf/doorlam.pdf",
+      "destination": "/documents/kastamonu-entegre/kastamonu-entegre-doorlam-2024-v1.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/perge-doorpan-kapi-panel",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/perge-doorpan-kapi-panel/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/side-doorpan-kapi-paneli",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
+      "source": "/side-doorpan-kapi-paneli/",
+      "destination": "/urunler/kastamonu-entegre/kapi-paneli/",
+      "statusCode": 301
+    },
+    {
       "source": "/get-a-quote",
       "destination": "/teklif-al/",
       "permanent": true

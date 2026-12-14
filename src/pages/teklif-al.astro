@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
+  .map((file) => file.slice('/src/pages'.length).replace(/(?:\/index)?\.astro$/, '') || '/');
 ---
 
 <BaseLayout
@@ -36,6 +39,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <form
         id="teklif-form"
+        data-sources={quoteSources.join(' ')}
         class="space-y-6"
       >
         <input type="hidden" name="access_key" value="7fe6232c-6b7a-464a-afe1-265dca4a2472" />
@@ -415,6 +419,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   const deliveryDate = document.getElementById('delivery_date') as HTMLInputElement | null;
   const phoneInput = document.getElementById('phone') as HTMLInputElement | null;
 
+  // Only attribute the immediately preceding internal page. Never send raw
+  // referrers, free-form product descriptions or URL parameters to analytics.
+  const sourcePage = (() => {
+    if (!document.referrer) return 'unknown';
+    if (!URL.canParse?.(document.referrer)) return 'unknown';
+    const referrer = new URL(document.referrer);
+    if (referrer.origin !== window.location.origin) return 'external';
+    const path = referrer.pathname.replace(/\/$/, '') || '/';
+    const known = form?.dataset.sources?.split(' ').includes(path);
+    return known ? path : 'other';
+  })();
+  const trackQuote = (name: string, productGroup: FormDataEntryValue | null) => {
+    trackConversion(name, {
+      page: window.location.pathname,
+      sourcePage,
+      productGroup: typeof productGroup === 'string' && productGroup ? productGroup : undefined,
+    });
+  };
+  form?.addEventListener('input', () => {
+    const group = document.getElementById('product_group') as HTMLSelectElement | null;
+    trackQuote('Quote Started', group?.value ?? null);
+  }, { once: true });
+
   if (deliveryDate) {
     deliveryDate.min = new Date().toISOString().slice(0, 10);
   }
@@ -443,6 +470,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     submitLoading?.classList.remove('hidden');
 
     const data = new FormData(form);
+    const productGroup = data.get('product_group');
     const json = Object.fromEntries(data.entries());
 
     try {
@@ -453,20 +481,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       });
       const result = await res.json();
       if (res.ok && result.success === true) {
-        const productGroup = data.get('product_group');
-        trackConversion('Quote Submitted', {
-          page: window.location.pathname,
-          productGroup: typeof productGroup === 'string' ? productGroup : undefined,
-        });
+        trackQuote('Quote Submitted', productGroup);
         await new Promise((resolve) => window.setTimeout(resolve, 150));
         window.location.href = '/tesekkurler/';
       } else {
+        trackQuote('Quote Failed', productGroup);
         alert('Gönderim sırasında bir hata oluştu. Lütfen tekrar deneyin veya WhatsApp ile iletişime geçin.');
         submitBtn.disabled = false;
         submitLabel?.classList.remove('hidden');
         submitLoading?.classList.add('hidden');
       }
     } catch {
+      trackQuote('Quote Failed', productGroup);
       alert('Bağlantı hatası. Lütfen tekrar deneyin.');
       submitBtn.disabled = false;
       submitLabel?.classList.remove('hidden');
