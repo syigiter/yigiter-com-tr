@@ -29,9 +29,9 @@ function getImage(id: string) {
 const heroImage = getImage('ke-img-001');
 const surfaceCount = decorativeSurfaceSamples.length + doorpanSurfaceSamples.length;
 const surfaceSamples = [...decorativeSurfaceSamples, ...doorpanSurfaceSamples];
-const title = 'Kastamonu Entegre Ana Bayisi | MDF, Yonga Levha, Panel';
+const title = 'Kastamonu Entegre Ana Bayisi — MDF, Yonga Levha | Yiğiter';
 const description =
-  "Kastamonu Entegre bayi Yiğiter: MDF, yonga levha ve panel ürünleri İstanbul Başakşehir ve Tosya şubelerinde; Ankara, İzmir, Bursa'ya 48-72 saatte sevkiyat.";
+  "Kastamonu Entegre ana bayisi: MDF, yonga levha ve panel. Başakşehir ve Tosya şubelerimizden Ankara, İzmir, Bursa'ya 48-72 saatte sevkiyat.";
 
 // Kastamonu Entegre satan şubeler: Başakşehir Deparko panel deposu ve Tosya.
 const [panelDeposu, tosyaSubesi] = [3, 4].map((id) => {
@@ -145,6 +145,7 @@ const collectionSchema = buildCollectionPage({
 
 <BaseLayout
   title={title}
+  appendSiteName={false}
   description={description}
   ogImage={heroImage.src}
   structuredData={collectionSchema}
