@@ -50,6 +50,11 @@ const faqItems = [
       'Evet. Elinizde bir RAL kodu veya Genç Boya renk kodu varsa doğrudan o kod üzerinden hazırlıyoruz. Kod yoksa numune, mevcut mobilya parçası veya farklı bir marka renk referansı üzerinden GENÇ Tinting sistemiyle renk tutturma yapıyoruz.',
   },
   {
+    question: 'Genç Boya lake boya ve lake renk kartelası var mı?',
+    answer:
+      'Lake, atölyede kapalı (opak) son kat boya için kullanılan yaygın tabirdir. Genç Boya\u2019da lake görünüm poliüretan (PU) ve poliester sistemlerinin son kat boyalarıyla elde edilir; rengi ayrı bir lake kartelasından değil, aynı Genç Boya renk kartelasından, RAL/NCS kodundan veya GENÇ Tinting ile hazırlanan özel tondan seçilir. Lake boya ve verniklerini üç şubemizden de tedarik ediyoruz.',
+  },
+  {
     question: 'Kartelada olmayan özel bir renk yaptırabilir miyim?',
     answer:
       'Evet. GENÇ Tinting renklendirme sistemiyle çalıştığımız için sabit bir kartelayla sınırlı değiliz; numuneye veya referansa göre istediğiniz tonu üretebiliyoruz.',
@@ -80,7 +85,7 @@ const faqSchema = {
 <BaseLayout
   structuredData={[productSchema, ...gencBoyaLocations]}
   title="Genç Boya Renk Kartelası ve Ürünleri"
-  description="Genç Boya renk kartelası, RAL kodu ile sipariş, GENÇ Tinting ile sınırsız renk. İstanbul Anadolu Yakası distribütörü; boya, vernik, astar toptan."
+  description="Genç Boya renk kartelası, lake boya, RAL kodu ile sipariş ve GENÇ Tinting ile sınırsız renk. İstanbul Anadolu Yakası distribütörü; vernik, astar toptan."
 >
   <!-- Breadcrumb -->
   <nav class="bg-gray-50 border-b border-gray-200 py-3">
@@ -224,9 +229,9 @@ const faqSchema = {
           <h2 id="boya-sistemleri" class="scroll-mt-24 text-xl font-bold text-primary mb-5">Boya Sistemleri</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
             {[
-              { title: 'Poliüretan (PU)', img: 'poliuretan', desc: 'Yüksek dayanıklılık ve mükemmel yüzey kalitesi. Mobilya sektörünün tercihi.' },
+              { title: 'Poliüretan (PU)', img: 'poliuretan', desc: 'Lake görünümün ana sistemi. Yüksek dayanıklılık ve mükemmel yüzey kalitesi.' },
               { title: 'Akrilik', img: 'akrilik', desc: 'Hızlı kuruma, kolay uygulama. Su bazlı ve solvent bazlı seçenekler.' },
-              { title: 'Poliester', img: 'poliester', desc: 'Derin parlak yüzeyler için. Yüksek dolum gücü ve üstün görünüm.' },
+              { title: 'Poliester', img: 'poliester', desc: 'Parlak lake yüzeyler için. Yüksek dolum gücü ve derin parlaklık.' },
               { title: 'Selülozik', img: 'selulozik', desc: 'Klasik ve güvenilir sistem. Hızlı kuruma, kolay tamir edilebilirlik.' },
               { title: 'Su Bazlı', img: 'su-bazli', desc: 'Çevre dostu formül. Düşük VOC, iç mekân uygulamaları için ideal.' },
               { title: 'Asit Kürlenmeli (AC)', img: 'asit-kurlenmeli', desc: 'Sert, dayanıklı yüzey. Klasik mobilya ve doğrama uygulamaları için.' },
@@ -264,7 +269,7 @@ const faqSchema = {
             ))}
           </div>
           <p class="text-gray-500 text-sm mb-10">
-            Ayrıca ahşap boyaları, vernik, astar, dekoratif ve bariyer ürünlerini de tam ürün gamıyla stoktan tedarik ediyoruz.
+            Ayrıca lake boya ve vernikleri, ahşap boyaları, astar, dekoratif ve bariyer ürünlerini de tam ürün gamıyla stoktan tedarik ediyoruz.
           </p>
 
           <!-- Kullanım Alanları -->
