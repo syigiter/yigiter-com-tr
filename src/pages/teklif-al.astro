@@ -112,10 +112,14 @@ const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
                   required
                   inputmode="tel"
                   autocomplete="tel"
-                  maxlength="19"
+                  maxlength="30"
+                  aria-describedby="phone-help"
                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
                   placeholder="+90 (5XX) XXX XX XX"
                 />
+                <p id="phone-help" class="mt-1 text-xs text-gray-600">
+                  Yurt dışı numaralarını ülke koduyla yazın. <span lang="en">Outside Türkiye, include your country code (e.g. +44).</span>
+                </p>
               </div>
             </div>
 
@@ -394,6 +398,7 @@ const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
 <script>
   import { trackConversion } from '../lib/analytics-events';
   import { mapQuoteProductGroup } from '../lib/quote-product';
+  import { formatPhone } from '../lib/phone';
 
   // ?urun= pre-fill
   const params = new URLSearchParams(window.location.search);
@@ -490,19 +495,10 @@ const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
     deliveryDate.min = new Date().toISOString().slice(0, 10);
   }
 
-  phoneInput?.addEventListener('input', () => {
-    const digits = phoneInput.value.replace(/\D/g, '').replace(/^90/, '').slice(0, 10);
-    const part1 = digits.slice(0, 3);
-    const part2 = digits.slice(3, 6);
-    const part3 = digits.slice(6, 8);
-    const part4 = digits.slice(8, 10);
-    let formatted = '+90';
-    if (part1) formatted += ` (${part1}`;
-    if (part1.length === 3) formatted += ')';
-    if (part2) formatted += ` ${part2}`;
-    if (part3) formatted += ` ${part3}`;
-    if (part4) formatted += ` ${part4}`;
-    phoneInput.value = formatted;
+  // Yazarken değil, alan bitince biçimlendir: numara tamamlanmadan ülkesi
+  // bilinemez. "change" Enter ile gönderimde de submit'ten önce tetiklenir.
+  phoneInput?.addEventListener('change', () => {
+    phoneInput.value = formatPhone(phoneInput.value);
   });
 
   form?.addEventListener('submit', async (e) => {
