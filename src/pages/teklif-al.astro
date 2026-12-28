@@ -434,17 +434,57 @@ const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
     const known = form?.dataset.sources?.split(' ').includes(path);
     return known ? path : 'other';
   })();
-  const trackQuote = (name: string, productGroup: FormDataEntryValue | null) => {
+  const trackQuote = (
+    name: string,
+    productGroup: FormDataEntryValue | null,
+    field?: string,
+  ) => {
     trackConversion(name, {
       page: window.location.pathname,
       sourcePage,
       productGroup: typeof productGroup === 'string' && productGroup ? productGroup : undefined,
+      field,
     });
   };
-  form?.addEventListener('input', () => {
-    const group = document.getElementById('product_group') as HTMLSelectElement | null;
-    trackQuote('Quote Started', group?.value ?? null);
-  }, { once: true });
+  const currentGroup = () =>
+    (document.getElementById('product_group') as HTMLSelectElement | null)?.value ?? null;
+
+  let started = false;
+  let finished = false;
+
+  // "Başladı" sinyali olarak focusin, input'tan daha erken ve daha güvenilir:
+  // forma girip tek karakter yazmadan ayrılan kullanıcıyı da yakalar.
+  const markStarted = () => {
+    if (started) return;
+    started = true;
+    trackQuote('Quote Started', currentGroup());
+  };
+  form?.addEventListener('focusin', markStarted, { once: true });
+  form?.addEventListener('input', markStarted, { once: true });
+
+  /** Formu tamamlamaya engel olan ilk zorunlu alanın id'si. Yalnızca sabit
+   *  alan adı döner; kullanıcının girdiği hiçbir değer analitiğe gitmez. */
+  const firstBlockingField = () => {
+    if (!form) return undefined;
+    for (const el of Array.from(form.elements) as HTMLElement[]) {
+      const field = el as HTMLInputElement;
+      if (!field.willValidate || field.checkValidity()) continue;
+      return field.id || field.name || 'unknown';
+    }
+    return undefined;
+  };
+
+  // Huninin ortası: formu açıp göndermeden ayrılanlar nerede takılıyor?
+  // visibilitychange, pagehide'dan daha güvenilir şekilde tetiklenir.
+  const reportAbandon = () => {
+    if (!started || finished) return;
+    finished = true;
+    trackQuote('Quote Abandoned', currentGroup(), firstBlockingField());
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') reportAbandon();
+  });
+  window.addEventListener('pagehide', reportAbandon);
 
   if (deliveryDate) {
     deliveryDate.min = new Date().toISOString().slice(0, 10);
@@ -485,6 +525,7 @@ const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
       });
       const result = await res.json();
       if (res.ok && result.success === true) {
+        finished = true;
         trackQuote('Quote Submitted', productGroup);
         await new Promise((resolve) => window.setTimeout(resolve, 150));
         window.location.href = '/tesekkurler/';
