@@ -11,6 +11,30 @@ const productSchema = buildProduct({
   category: 'Kapı Yüzey Malzemeleri',
 });
 
+const modelGroups = [
+  {
+    title: 'Göbekli melamin kapı yüzeyleri',
+    codes: 'YG-GM-001 — YG-GM-027',
+    count: 27,
+    text: 'Göbek detaylı, desenli melamin kapı yüzeyleri. Katalogda her model için desen görünüşü ve kapı üzerindeki yüzey uygulaması yer alır.',
+  },
+  {
+    title: 'Düz melamin kapı yüzeyleri',
+    codes: 'YG-DM-001 — YG-DM-007',
+    count: 7,
+    text: 'Göbeksiz, düz yüzey ve dekor görünümleri. Sade kapı tasarımlarında tercih edilen melamin yüzey grubu.',
+  },
+];
+
+const quoteFields = [
+  'Model kodu veya adı (örn. YG-GM-014)',
+  'Adet',
+  'İstediğiniz ölçü',
+  'Kalınlık ihtiyacı',
+  'Renk / dekor tercihi',
+  'Teslimat ili ve termin beklentisi',
+];
+
 const relatedProducts = [
   {
     title: 'Kapı Komponentleri',
@@ -41,6 +65,26 @@ const faqItems = [
       'Melamin kapı yüzeyi, kapı kanadı üretiminde kullanılan, dekoratif görünüm ve yüzey dayanıklılığı sağlayan kaplama malzemesidir. Renk ve desen tercihine göre seçilir ve iç kapı üretiminde yaygın olarak kullanılır.',
   },
   {
+    question: 'Melamin kapı yüzeyinde kaç model var?',
+    answer:
+      '2026 kataloğumuzda melamin kapı yüzeyi 34 model olarak kodlanmıştır: YG-GM kodlu 27 göbekli melamin ve YG-DM kodlu 7 düz melamin model. Desen çizimlerini ve kapı üzerindeki yüzey uygulamalarını katalogdan inceleyebilirsiniz.',
+  },
+  {
+    question: 'Göbekli melamin ile düz melamin arasındaki fark nedir?',
+    answer:
+      'Göbekli melamin kapı yüzeylerinde göbek detayı bulunur; katalogda desenli melamin yüzeyler olarak YG-GM kodlarıyla listelenir. Düz melamin yüzeylerde göbek yoktur; düz yüzey ve dekor görünümleri olarak YG-DM kodlarıyla yer alır. Seçim, üretmek istediğiniz kapının görünümüne göre yapılır.',
+  },
+  {
+    question: 'Melamin kapı yüzeyi ölçüleri ve kalınlıkları nelerdir?',
+    answer:
+      'Ölçü, kalınlık, renk ve dekor seçeneklerini sabit bir liste olarak yayınlamıyoruz; bunlar teklif aşamasında netleşir. Nedeni pratik: kapı kanadı üreticilerinin kanat ölçüsü ve üretim hattı birbirinden farklıdır, tek bir standart ebat listesi çoğu üreticinin ihtiyacına birebir uymaz. İhtiyacınız olan ölçü ve kalınlığı teklif talebinizde paylaşın, uygunluğunu size bildirelim.',
+  },
+  {
+    question: 'Melamin kapı yüzeyi fiyatları ne kadar?',
+    answer:
+      'Liste fiyatı yayınlamıyoruz. Fiyat; seçtiğiniz model, adet, ölçü, teslimat ili ve termin birlikte değerlendirilerek belirlenir. Doğrudan ithalatçı olduğumuz için fiyatlandırmada aracı katmanı yoktur. Model kodu ve adedi paylaşmanız teklif için yeterlidir.',
+  },
+  {
     question: 'Melamin kapı yüzeyini kendiniz mi üretiyorsunuz?',
     answer:
       'Hayır. Melamin kapı yüzeyini kendi tesisimizde üretmiyor, doğrudan ithal ediyoruz. Kapı kasası ve kapı pervazı ise kendi üretimimizdir. Doğrudan ithalatçı olmamız, kapı kanadı üreticileri için aracısız tedarik anlamına gelir.',
@@ -48,7 +92,7 @@ const faqItems = [
   {
     question: 'Melamin kapı yüzeyi için teklif alırken hangi bilgiler gerekir?',
     answer:
-      'Renk veya desen tercihi, ihtiyaç duyulan adet, teslimat ili ve termin beklentiniz yeterlidir. Proje veya bayi alımı olup olmadığını da belirtirseniz teklifi buna göre hazırlıyoruz.',
+      'Katalogdaki model kodu (örn. YG-GM-014) veya adı, ihtiyaç duyulan adet, istediğiniz ölçü, renk / dekor tercihi, teslimat ili ve termin beklentiniz yeterlidir. Proje veya bayi alımı olup olmadığını da belirtirseniz teklifi buna göre hazırlıyoruz.',
   },
   {
     question: 'Melamin kapı yüzeyi diğer kapı malzemeleriyle birlikte tedarik edilebilir mi?',
@@ -72,7 +116,7 @@ const faqSchema = {
   structuredData={productSchema}
   title="Melamin Kapı Yüzeyi — Doğrudan İthalatçı, Toptan | Yiğiter"
   appendSiteName={false}
-  description="Melamin kapı yüzeyini doğrudan ithal ediyoruz — aracısız toptan tedarik. Kapı üreticileri için renk ve desen seçenekleri, Türkiye geneli sevkiyat."
+  description="Melamin kapı yüzeyini doğrudan ithal ediyoruz. Katalogda 27 göbekli ve 7 düz olmak üzere 34 model; ölçü, kalınlık ve renk teklifte netleşir."
 >
   <section class="bg-wood-100 border-b border-wood-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -105,6 +149,7 @@ const faqSchema = {
         <aside class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
           <h2 class="text-lg font-bold text-primary mb-4">Kısa Tedarik Notu</h2>
           <ul class="space-y-3 text-sm text-gray-700">
+            <li><strong class="text-gray-900">Katalogda 34 melamin model:</strong> 27 göbekli (YG-GM), 7 düz (YG-DM).</li>
             <li>Kapı kanadı üreticileri için uygun, toptan melamin kapı yüzeyi tedarik yaklaşımı.</li>
             <li>Doğrudan ithalatçı olarak aracısız tedarik ve Türkiye geneli sevkiyat.</li>
             <li>Tosya OSB tedarik altyapısı ile planlanmış teslimat.</li>
@@ -146,6 +191,74 @@ const faqSchema = {
           </section>
 
           <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-primary mb-3">Melamin Kapı Yüzeyi Modelleri</h2>
+            <p class="text-gray-700 leading-relaxed mb-5">
+              2026 kataloğumuzda melamin kapı yüzeyi <strong class="text-gray-900">34 model</strong> olarak
+              kodlanmıştır. Modeller göbekli ve düz olmak üzere iki grupta toplanır. Teklif talebinizde model
+              kodunu paylaşmanız süreci belirgin şekilde kısaltır.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {modelGroups.map((group) => (
+                <div class="rounded-lg border border-gray-200 bg-gray-50 p-5">
+                  <p class="text-3xl font-bold text-primary">{group.count}</p>
+                  <h3 class="font-bold text-gray-900 text-base mt-1 mb-2">{group.title}</h3>
+                  <p class="text-xs font-mono text-accent-dark mb-2">{group.codes}</p>
+                  <p class="text-sm text-gray-700 leading-relaxed">{group.text}</p>
+                </div>
+              ))}
+            </div>
+            <p class="mt-5 text-sm text-gray-600 leading-relaxed">
+              Katalogdaki desen çizimleri ölçüsüzdür; ince kanal sıklığı ve fotoğraf renkleri numune yerine
+              geçmez. Renk ve dekor kararını numune üzerinden netleştiriyoruz.
+            </p>
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+              <a
+                href="/katalog/"
+                class="inline-flex items-center justify-center rounded-lg border border-primary px-5 py-3 text-sm font-semibold text-primary hover:bg-primary hover:text-white transition-colors"
+              >
+                Modelleri Katalogda İncele
+              </a>
+              <a
+                href="/catalogs/yigiter-kapi-yuzeyleri-2026.pdf"
+                class="inline-flex items-center justify-center rounded-lg border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-700 hover:border-primary hover:text-primary transition-colors"
+              >
+                Kataloğu PDF indir
+              </a>
+            </div>
+          </section>
+
+          <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-bold text-primary mb-3">Ölçü, Kalınlık ve Fiyat Nasıl Belirlenir?</h2>
+            <p class="text-gray-700 leading-relaxed mb-4">
+              Melamin kapı yüzeyinde ölçü, kalınlık, renk ve dekor seçeneklerini sabit bir liste olarak
+              yayınlamıyoruz; bunlar <strong class="text-gray-900">teklif aşamasında netleşir.</strong>
+              Nedeni pratik: kapı kanadı üreticilerinin kanat ölçüsü ve üretim hattı birbirinden farklıdır,
+              tek bir standart ebat listesi çoğu üreticinin ihtiyacına birebir uymaz.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5">
+              Fiyat da aynı şekilde model, adet, ölçü, teslimat ili ve termin birlikte değerlendirilerek
+              belirlenir. Doğrudan ithalatçı olduğumuz için fiyatlandırmada aracı katmanı yoktur.
+            </p>
+            <h3 class="font-bold text-gray-900 text-base mb-3">Teklif talebinizde paylaşmanız yeterli:</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {quoteFields.map((field) => (
+                <li class="flex items-start gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-accent-dark shrink-0" aria-hidden="true"></span>
+                  <span>{field}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-5">
+              <a
+                href="/teklif-al/?urun=melamin-kapi-yuzeyi"
+                class="inline-flex items-center justify-center rounded-lg bg-[#9A3412] px-5 py-3 text-sm font-bold text-white hover:bg-[#7C2D12] transition-colors"
+              >
+                Melamin Kapı Yüzeyi İçin Teklif Al
+              </a>
+            </div>
+          </section>
+
+          <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 class="text-2xl font-bold text-primary mb-4">Kimler İçin Uygundur?</h2>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
@@ -180,34 +293,6 @@ const faqSchema = {
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 class="text-2xl font-bold text-primary mb-4">Teklif İçin Hangi Bilgiler Gerekir?</h2>
-            <ul class="space-y-3 text-sm text-gray-700">
-              {[
-                'Renk veya desen tercihi',
-                'Yüzey tipi / uygulama ihtiyacı',
-                'Tahmini adet veya metraj',
-                'Kapı modeli veya üretim tipi',
-                'Teslimat ili',
-                'Proje veya bayi alımı bilgisi',
-                'Termin beklentisi',
-              ].map((item) => (
-                <li class="flex items-start gap-2">
-                  <span class="mt-2 h-1.5 w-1.5 rounded-full bg-accent-dark shrink-0" aria-hidden="true"></span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="mt-5">
-              <a
-                href="/teklif-al/?urun=melamin-kapi-yuzeyi"
-                class="inline-flex items-center justify-center rounded-lg bg-[#9A3412] px-5 py-3 text-sm font-bold text-white hover:bg-[#7C2D12] transition-colors"
-              >
-                Melamin Kapı Yüzeyi İçin Teklif Al
-              </a>
-            </div>
           </section>
 
           <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
