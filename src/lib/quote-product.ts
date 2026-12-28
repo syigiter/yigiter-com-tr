@@ -22,8 +22,24 @@ const decorativePanelTerms = [
 /** Teklif formu linki; ürün adı ?urun= ile forma ön doldurulur. */
 export const quoteHref = (product: string) => `/teklif-al/?urun=${encodeURIComponent(product)}`;
 
+const TR_TO_ASCII: Record<string, string> = {
+  ı: 'i', İ: 'i', ğ: 'g', Ğ: 'g', ü: 'u', Ü: 'u',
+  ş: 's', Ş: 's', ö: 'o', Ö: 'o', ç: 'c', Ç: 'c',
+};
+
+/**
+ * Ürün adı forma hem Türkçe metin ("Melamin Kapı Yüzeyi") hem de ASCII slug
+ * ("melamin-kapi-yuzeyi") olarak gelir. Eşleştirmeyi tek bir ASCII düzleminde
+ * yaparsak iki biçim de aynı gruba düşer.
+ */
+function toAsciiLower(value: string): string {
+  return value
+    .toLocaleLowerCase('tr-TR')
+    .replace(/[ıİğĞüÜşŞöÖçÇ]/g, (ch) => TR_TO_ASCII[ch] ?? ch);
+}
+
 export function mapQuoteProductGroup(product: string): string {
-  const lower = product.toLocaleLowerCase('tr-TR');
+  const lower = toAsciiLower(product);
 
   if (lower.includes('komponent') || lower === 'interior-door-components') return 'Kapı komponentleri';
   if (lower.includes('kasa')) return 'Kapı kasası';
@@ -32,9 +48,9 @@ export function mapQuoteProductGroup(product: string): string {
   if (
     lower.includes('doorpan') ||
     lower.includes('doorlam') ||
-    ((lower.includes('kapı') || lower.includes('kapi')) && lower.includes('panel'))
+    (lower.includes('kapi') && lower.includes('panel'))
   ) return QUOTE_PRODUCT_GROUPS.doorPanel;
-  if (decorativePanelTerms.some((term) => lower.includes(term))) {
+  if (decorativePanelTerms.some((term) => lower.includes(toAsciiLower(term)))) {
     return QUOTE_PRODUCT_GROUPS.kastamonuDecorative;
   }
   if (lower.includes('mdflam') || lower.includes('medelam')) return QUOTE_PRODUCT_GROUPS.mdfLam;
@@ -47,11 +63,11 @@ export function mapQuoteProductGroup(product: string): string {
   if (lower.includes('mdf')) return QUOTE_PRODUCT_GROUPS.mdf;
   if (
     lower.includes('kastamonu') &&
-    (lower.includes('panel ürün') || lower.includes('güncel katalog'))
+    (lower.includes('panel urun') || lower.includes('guncel katalog'))
   ) return QUOTE_PRODUCT_GROUPS.kastamonuPanels;
-  if (lower.includes('melamin') && (lower.includes('kapı') || lower.includes('yüzey'))) {
+  if (lower.includes('melamin') && (lower.includes('kapi') || lower.includes('yuzey'))) {
     return 'Melamin kapı yüzeyi';
   }
-  if (lower.includes('boya') || lower.includes('yüzey')) return 'Boya ve yüzey çözümleri';
+  if (lower.includes('boya') || lower.includes('yuzey')) return 'Boya ve yüzey çözümleri';
   return '';
 }
