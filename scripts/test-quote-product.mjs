@@ -1,6 +1,7 @@
 // Teklif formundaki zorunlu "Ürün Grubu" alanı ?urun= ile ön doldurulur.
-// Eşleşme boş dönerse kullanıcı alanı elle seçmek zorunda kalır — bu dosya
-// sitedeki her teklif linkinin gerçekten bir gruba düştüğünü doğrular.
+// Eşleşme boşa düşerse kullanıcı alanı elle seçmek zorunda kalır — bu dosya
+// sitedeki her teklif linkinin gerçekten bir gruba (ya da "Diğer"e) düştüğünü
+// ve grup adlarının select'te birebir karşılığı olduğunu doğrular.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -16,24 +17,37 @@ function walk(dir) {
   });
 }
 
-/** Ön doldurmanın çalışması beklenen linkler. Select'te karşılığı olmayan
- *  ürünler (ihracat, kağıt dolgu, imalat malzemeleri) bilerek dışarıda. */
-const NO_GROUP_YET = ['İhracat Talebi', 'Kağıt Dolgu (Honeycomb)', 'Kapı İmalat Malzemeleri'];
-
-test('her ?urun= linki bir ürün grubuna eşleşir', () => {
+/** Sitedeki statik ?urun= değerleri. Şablon ifadeleriyle (quoteHref) üretilen
+ *  dinamik linkler statik olarak çözülemez; onları ürün adı testleri kapsar. */
+const LINKED_PRODUCTS = (() => {
   const slugs = new Set();
   for (const file of walk(srcDir)) {
     if (!/\.(astro|ts|tsx)$/.test(file)) continue;
     for (const m of readFileSync(file, 'utf8').matchAll(/\/teklif-al\/\?urun=([^"'`\s)]+)/g)) {
-      // Şablon ifadeleri (quoteHref ile üretilen dinamik linkler) statik olarak
-      // çözülemez; onları ürün adı testleri kapsar.
       if (m[1].includes('${')) continue;
       slugs.add(decodeURIComponent(m[1].replace(/\+/g, ' ')));
     }
   }
-  assert.ok(slugs.size > 0, 'hiç teklif linki bulunamadı — regex bozulmuş olabilir');
+  return [...slugs];
+})();
 
-  const unmapped = [...slugs].filter((s) => !mapQuoteProductGroup(s) && !NO_GROUP_YET.includes(s));
+/** Select'te kendi kategorisi olmayan ürünler. Form bunları "Diğer" ile
+ *  karşılar (teklif-al.astro), o yüzden eşleşmemeleri hata değil. */
+const NO_GROUP_YET = ['İhracat Talebi', 'Kağıt Dolgu (Honeycomb)', 'Kapı İmalat Malzemeleri'];
+
+const PRODUCT_GROUP_OPTIONS = (() => {
+  const page = readFileSync(new URL('../src/pages/teklif-al.astro', import.meta.url), 'utf8');
+  const block = page.slice(page.indexOf('id="product_group"'));
+  return [...block.slice(0, block.indexOf('</select>')).matchAll(/<option value="([^"]*)"/g)]
+    .map((m) => m[1])
+    .filter(Boolean);
+})();
+
+test('her ?urun= linki bir ürün grubuna eşleşir', () => {
+  assert.ok(LINKED_PRODUCTS.length > 0, 'hiç teklif linki bulunamadı — regex bozulmuş olabilir');
+  const unmapped = LINKED_PRODUCTS.filter(
+    (p) => !mapQuoteProductGroup(p) && !NO_GROUP_YET.includes(p),
+  );
   assert.deepEqual(unmapped, [], `bu linkler Ürün Grubu alanını dolduramıyor: ${unmapped.join(', ')}`);
 });
 
@@ -50,4 +64,14 @@ test('ASCII slug ile Türkçe metin aynı gruba düşer', () => {
 
 test('eşleşmeyen ürün boş string döner', () => {
   assert.equal(mapQuoteProductGroup('tamamen alakasiz bir sey'), '');
+});
+
+test('"Diğer" seçeneği var ve her grup adı select\'te birebir karşılanıyor', () => {
+  // Fallback bu seçeneğe yazıyor; adı değişirse select.value sessizce boşa düşer.
+  assert.ok(PRODUCT_GROUP_OPTIONS.includes('Diğer'), 'fallback için "Diğer" seçeneği şart');
+
+  const groups = new Set(LINKED_PRODUCTS.map(mapQuoteProductGroup).filter(Boolean));
+  for (const group of groups) {
+    assert.ok(PRODUCT_GROUP_OPTIONS.includes(group), `select'te yok: ${group}`);
+  }
 });

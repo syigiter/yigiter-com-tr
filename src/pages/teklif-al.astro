@@ -405,8 +405,10 @@ const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
     const label = group || urun;
     const heroP = document.getElementById('quote-hero-description');
     if (heroP) heroP.textContent = `"${label}" için teklif talebinizi aşağıdaki formu doldurarak iletebilirsiniz.`;
+    // Eşleşen grubu yoksa zorunlu alanı "Diğer" ile karşıla; ürünün kendisi
+    // başlıkta ve detay kutusunda zaten görünüyor.
     const select = document.getElementById('product_group') as HTMLSelectElement | null;
-    if (select && group) select.value = group;
+    if (select) select.value = group || 'Diğer';
     // Grup alanı ürünü zaten taşıyorsa detay kutusunu boş bırak: zorunlu
     // olmadığı için dolu gelmesi müşteriyi silmeye zorlamasın.
     const details = document.getElementById('product_details') as HTMLTextAreaElement | null;
