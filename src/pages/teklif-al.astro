@@ -248,12 +248,12 @@ const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
 
             <div>
               <label for="product_details" class="block text-sm font-medium text-gray-900 mb-1">
-                Ek bilgi ve teknik detaylar <span class="text-accent-dark">*</span>
+                Ek bilgi ve teknik detaylar
+                <span class="font-normal text-gray-500">(isteğe bağlı)</span>
               </label>
               <textarea
                 id="product_details"
                 name="product_details"
-                required
                 rows="4"
                 maxlength="2000"
                 class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
@@ -399,16 +399,18 @@ const quoteSources = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
   const params = new URLSearchParams(window.location.search);
   const urun = params.get('urun');
   if (urun) {
-    const decoded = urun;
+    const group = mapQuoteProductGroup(urun);
+    // Link ASCII slug taşıyabilir ("melamin-kapi-yuzeyi"); müşteriye ham slug
+    // göstermemek için eşleşen grup adını kullan.
+    const label = group || urun;
     const heroP = document.getElementById('quote-hero-description');
-    if (heroP) heroP.textContent = `"${decoded}" için teklif talebinizi aşağıdaki formu doldurarak iletebilirsiniz.`;
-    const details = document.getElementById('product_details') as HTMLTextAreaElement | null;
-    if (details && !details.value) details.value = decoded;
+    if (heroP) heroP.textContent = `"${label}" için teklif talebinizi aşağıdaki formu doldurarak iletebilirsiniz.`;
     const select = document.getElementById('product_group') as HTMLSelectElement | null;
-    if (select) {
-      const val = mapQuoteProductGroup(decoded);
-      if (val) select.value = val;
-    }
+    if (select && group) select.value = group;
+    // Grup alanı ürünü zaten taşıyorsa detay kutusunu boş bırak: zorunlu
+    // olmadığı için dolu gelmesi müşteriyi silmeye zorlamasın.
+    const details = document.getElementById('product_details') as HTMLTextAreaElement | null;
+    if (details && !details.value && !group) details.value = urun;
   }
 
   // Web3Forms submit
