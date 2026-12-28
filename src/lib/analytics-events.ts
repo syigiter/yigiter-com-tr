@@ -14,6 +14,9 @@ type ConversionProperties = {
   catalog?: string;
   placement?: string;
   productGroup?: string;
+  /** Formun terk edildiği alanın id'si. Sadece sabit alan adı — kullanıcının
+   *  yazdığı değer hiçbir koşulda analitiğe gitmez. */
+  field?: string;
 };
 
 function clarityEventName(name: string) {
@@ -43,6 +46,7 @@ export function trackConversion(name: string, properties: ConversionProperties =
       conversion_product: properties.product ?? properties.productGroup,
       conversion_catalog: properties.catalog,
       conversion_placement: properties.placement,
+      conversion_field: properties.field,
     };
     Object.entries(clarityTags).forEach(([key, value]) => {
       if (value) window.clarity?.('set', key, value.slice(0, 255));
